@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
+<title>VANTA — Play Beyond</title>
+<style>
+:root{--bg:#090611;--panel:#120d20;--panel2:#19112b;--purple:#9b5cff;--pink:#d45cff;--text:#f5efff;--muted:#a99bbd;--line:#302044;--glow:0 0 28px #8b45ff30}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#321454 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}.sidebar{background:#0c0815eF;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}
+.brand{font-size:27px;font-weight:900;letter-spacing:5px;margin:5px 12px 3px;background:linear-gradient(90deg,#fff,#b77bff);color:transparent;background-clip:text}.tag{color:var(--muted);font-size:11px;letter-spacing:2px;margin:0 12px 32px}
+.nav-label{font-size:10px;color:#756687;letter-spacing:2px;margin:22px 12px 8px}.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid transparent;background:transparent;color:#bcaecc;text-align:left;border-radius:11px;margin:4px 0}.nav button:hover,.nav button.active{background:#241638;color:white;border-color:#56317a;box-shadow:var(--glow)}.nav .ico{width:22px;text-align:center;font-size:17px}
+.side-bottom{position:absolute;bottom:20px;left:20px;right:20px;color:#806f92;font-size:11px}
+main{padding:28px clamp(16px,4vw,54px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.crumb{color:var(--muted);font-size:13px}.status{border:1px solid #3c2851;background:#160f22;padding:7px 12px;border-radius:30px;color:#c9a8ff;font-size:11px}
+.page{display:none}.page.active{display:block}.eyebrow{color:#bd8cff;letter-spacing:3px;font-size:11px;font-weight:800}.hero{padding:40px 0 32px}.hero h1{font-size:clamp(42px,7vw,78px);line-height:.98;margin:14px 0;letter-spacing:-3px}.gradient{background:linear-gradient(90deg,#fff,#c08aff 55%,#e47cff);color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:620px;font-size:16px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.btn{border:1px solid #674094;background:linear-gradient(135deg,#8c4bea,#6430a8);color:white;padding:11px 17px;border-radius:10px;font-weight:700;box-shadow:var(--glow)}.btn.secondary{background:#1a1228;border-color:#3b2b50;color:#e8dcf7;box-shadow:none}.btn.small{padding:7px 11px;font-size:12px}.btn:hover{filter:brightness(1.15)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,#181127,#100b1a);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--glow)}.card h3{margin:5px 0 7px}.card p{color:var(--muted);margin:0 0 14px;font-size:13px}.card-icon{font-size:26px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.section-head h2{margin:0;font-size:22px}.muted{color:var(--muted)}.page-title{font-size:34px;margin:6px 0 4px}
+.panel{background:#100b1a;border:1px solid var(--line);border-radius:16px;padding:18px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.field{width:100%;background:#0b0712;border:1px solid #39264e;border-radius:9px;padding:11px 12px;color:white;outline:none}.field:focus{border-color:#a56aff;box-shadow:0 0 0 3px #a56aff20}.row{display:flex;gap:10px}.row>*{min-width:0}.grow{flex:1}
+.chat{height:360px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:14px;background:#0b0712;border:1px solid var(--line);border-radius:12px}.bubble{max-width:85%;padding:11px 14px;border-radius:13px;background:#211632;color:#eee}.bubble.me{align-self:flex-end;background:#6134a0}.chat-compose{display:flex;gap:8px;margin-top:10px}
+.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.game-area{min-height:270px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;text-align:center}.big-number{font-size:50px;font-weight:900;color:#c79bff}.game-board{display:grid;gap:6px}.game-board button{width:70px;height:70px;background:#211632;border:1px solid #553776;border-radius:10px;color:white;font-size:27px}.memory{grid-template-columns:repeat(4,65px)}.memory button{width:65px;height:65px}.browser-frame{width:100%;height:62vh;border:1px solid #3a2850;border-radius:12px;background:white}.browser-note{font-size:12px;color:var(--muted);margin-top:9px}
+.bot-list{display:grid;gap:10px}.bot{display:flex;justify-content:space-between;align-items:center;background:#171023;border:1px solid var(--line);border-radius:12px;padding:13px}.empty{color:var(--muted);padding:25px;text-align:center;border:1px dashed #49335e;border-radius:12px}
+footer{color:#766887;font-size:11px;margin-top:40px;padding:20px 0;border-top:1px solid var(--line)}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{display:inline-block;margin:0 12px}.tag{display:inline-block;margin:0 0 0 8px}.nav{display:flex;overflow:auto;gap:5px;margin-top:12px}.nav-label,.side-bottom{display:none}.nav button{width:auto;white-space:nowrap;padding:9px 11px}.nav .ico{display:none}main{padding:18px}.grid,.game-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid,.game-grid{grid-template-columns:1fr}.hero{padding-top:20px}.hero h1{letter-spacing:-2px}.row{flex-direction:column}.browser-frame{height:55vh}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">VANTA</div><div class="tag">PLAY BEYOND LIMITS</div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
+    <button data-page="games"><span class="ico">▦</span>Games</button>
+    <button data-page="ai"><span class="ico">✧</span>AI Assistant</button>
+    <button data-page="bots"><span class="ico">◈</span>My Bots</button>
+    <button data-page="browser"><span class="ico">◎</span>Browser</button>
+  </nav>
+  <div class="side-bottom">VANTA • YOUR DIGITAL SPACE<br>Version 1.0</div>
+</aside>
+<main>
+  <div class="topbar"><div class="crumb">Workspace / <span id="currentPage">Home</span></div><div class="status">● SYSTEM ONLINE</div></div>
+
+  <section class="page active" id="home">
+    <div class="hero"><div class="eyebrow">WELCOME TO YOUR UNIVERSE</div><h1>ENTER THE<br><span class="gradient">VANTA ZONE.</span></h1><p>A place to play games, experiment with AI, create your own bots, and explore the web — all from one purple-powered hub.</p><div class="actions"><button class="btn" onclick="showPage('games')">Explore games ↗</button><button class="btn secondary" onclick="showPage('ai')">Open AI assistant</button></div></div>
+    <div class="section-head"><h2>Launch center</h2><span class="muted">Pick your next move</span></div>
+    <div class="grid">
+      <div class="card"><div class="card-icon">🎮</div><h3>Game library</h3><p>Play quick built-in games right inside VANTA.</p><button class="btn small" onclick="showPage('games')">Open games</button></div>
+      <div class="card"><div class="card-icon">✧</div><h3>AI assistant</h3><p>Ask questions, brainstorm ideas, and test prompts.</p><button class="btn small" onclick="showPage('ai')">Chat now</button></div>
+      <div class="card"><div class="card-icon">◈</div><h3>Bot workshop</h3><p>Create and save custom prompt-based bots.</p><button class="btn small" onclick="showPage('bots')">Build a bot</button></div>
+    </div>
+    <div class="section-head"><h2>Quick links</h2><span class="muted">External websites</span></div>
+    <div class="grid">
+      <div class="card"><div class="card-icon">▶</div><h3>YouTube</h3><p>Videos and creators.</p><button class="btn secondary small" onclick="openExternal('https://www.youtube.com')">Visit site ↗</button></div>
+      <div class="card"><div class="card-icon">🕹</div><h3>itch.io</h3><p>Indie games and projects.</p><button class="btn secondary small" onclick="openExternal('https://itch.io')">Visit site ↗</button></div>
+      <div class="card"><div class="card-icon">🌐</div><h3>Wikipedia</h3><p>Explore topics and information.</p><button class="btn secondary small" onclick="browse('https://www.wikipedia.org')">Open in VANTA</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="games">
+    <div class="eyebrow">ARCADE</div><h1 class="page-title">Game library</h1><p class="muted">Choose a game and start playing.</p>
+    <div class="game-grid" style="margin-top:20px">
+      <div class="card"><div class="card-icon">⚡</div><h3>Reaction test</h3><p>Wait for green, then click as fast as you can.</p><button class="btn small" onclick="startReaction()">Play</button></div>
+      <div class="card"><div class="card-icon">⭕</div><h3>Tic-tac-toe</h3><p>Play against a simple computer opponent.</p><button class="btn small" onclick="startTic()">Play</button></div>
+      <div class="card"><div class="card-icon">🧠</div><h3>Memory match</h3><p>Find all matching pairs.</p><button class="btn small" onclick="startMemory()">Play</button></div>
+      <div class="card"><div class="card-icon">🎯</div><h3>Number guess</h3><p>Guess the secret number from 1 to 50.</p><button class="btn small" onclick="startGuess()">Play</button></div>
+    </div>
+    <div class="section-head"><h2 id="gameTitle">Game screen</h2><button class="btn secondary small" onclick="resetGame()">Reset</button></div>
+    <div class="panel game-area" id="gameArea"><div class="muted">Select a game above to begin.</div></div>
+  </section>
+
+  <section class="page" id="ai">
+    <div class="eyebrow">VANTA INTELLIGENCE</div><h1 class="page-title">AI Assistant</h1><p class="muted">A built-in demo assistant for brainstorming and simple help.</p>
+    <div class="panel" style="margin-top:18px"><div class="chat" id="chat"><div class="bubble">VANTA AI: Hey! Ask me something, or tell me what you want to create.</div></div><div class="chat-compose"><input class="field grow" id="chatInput" placeholder="Message VANTA AI..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Send</button></div><p class="browser-note">This version uses a simple local demo response system. A real AI model requires connecting a trusted AI service through a secure backend — never put a private API key in this HTML file.</p></div>
+  </section>
+
+  <section class="page" id="bots">
+    <div class="eyebrow">BOT WORKSHOP</div><h1 class="page-title">My Bots</h1><p class="muted">Create custom prompt-based bots and save them in this browser.</p>
+    <div class="panel" style="margin:18px 0"><label>Bot name</label><input class="field" id="botName" placeholder="Example: History Helper" style="margin:7px 0 12px"><label>Bot instructions</label><textarea class="field" id="botPrompt" rows="4" placeholder="Tell your bot how it should respond..." style="margin:7px 0 12px"></textarea><button class="btn" onclick="saveBot()">Create bot</button></div>
+    <div class="section-head"><h2>Your saved bots</h2></div><div class="bot-list" id="botList"></div>
+  </section>
+
+  <section class="page" id="browser">
+    <div class="eyebrow">WEB EXPLORER</div><h1 class="page-title">Browser</h1><p class="muted">Search the web or try opening a website inside VANTA.</p>
+    <div class="panel" style="margin:16px 0">
+      <div class="row"><select class="field" id="engine" style="max-width:150px"><option value="https://www.google.com/search?q=">Google</option><option value="https://duckduckgo.com/?q=">DuckDuckGo</option><option value="https://www.bing.com/search?q=">Bing</option><option value="https://www.youtube.com/results?search_query=">YouTube</option></select><input class="field grow" id="address" placeholder="Search or enter a website address" onkeydown="if(event.key==='Enter')goBrowser()"><button class="btn" onclick="goBrowser()">Go</button></div>
+      <div class="toolbar"><button class="btn secondary small" onclick="browse('https://www.wikipedia.org')">Wikipedia</button><button class="btn secondary small" onclick="browse('https://www.poki.com')">Poki</button><button class="btn secondary small" onclick="browse('https://itch.io')">itch.io</button><button class="btn secondary small" onclick="openExternal('https://www.youtube.com')">YouTube ↗</button></div>
+      <iframe class="browser-frame" id="browserFrame" title="VANTA browser" src="about:blank" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="browser-note">Some websites block being displayed inside another website. If a page stays blank or shows an error, use the site's own open-in-new-tab option. VANTA does not bypass those restrictions.</div>
+    </div>
+  </section>
+  <footer>VANTA is a personal web project. External sites have their own rules and privacy policies.</footer>
+</main>
+</div>
+<script>
+const pages=['home','games','ai','bots','browser'];
+function showPage(id){pages.forEach(p=>document.getElementById(p).classList.toggle('active',p===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('currentPage').textContent=id==='ai'?'AI Assistant':id[0].toUpperCase()+id.slice(1);if(id==='bots')renderBots()}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+function openExternal(url){window.open(url,'_blank','noopener,noreferrer')}
+function browse(url){document.getElementById('address').value=url;document.getElementById('browserFrame').src=url;showPage('browser')}
+function goBrowser(){let q=document.getElementById('address').value.trim();if(!q)return;let url;if(/^https?:\/\//i.test(q))url=q;else if(q.includes('.')&&!q.includes(' '))url='https://'+q;else url=document.getElementById('engine').value+encodeURIComponent(q);document.getElementById('browserFrame').src=url}
+function addBubble(text,who='bot'){const el=document.createElement('div');el.className='bubble'+(who==='me'?' me':'');el.textContent=text;const chat=document.getElementById('chat');chat.appendChild(el);chat.scrollTop=chat.scrollHeight}
+function sendChat(){const input=document.getElementById('chatInput'),msg=input.value.trim();if(!msg)return;addBubble(msg,'me');input.value='';setTimeout(()=>addBubble(aiReply(msg)),250)}
+function aiReply(m){const s=m.toLowerCase();if(s.includes('hello')||s.includes('hi'))return'Hey! What are you working on today?';if(s.includes('website')||s.includes('code'))return'Try breaking the project into sections: layout, styling, navigation, and features. What part are you building?';if(s.includes('history'))return'History is full of interesting turning points. Pick a person, event, or era and we can explore it.';if(s.includes('game'))return'Game idea: create a short challenge with a clear goal, a score, and levels that get gradually harder.';if(s.includes('help'))return'I can help brainstorm, explain a topic, or organize an idea. Add a little more detail so I can give a useful answer.';return'I’m the VANTA demo assistant, so my replies are limited. For full AI conversations, connect a real AI service securely on a server.'}
+function getBots(){try{return JSON.parse(localStorage.getItem('vanta_bots')||'[]')}catch{return[]}}
+function saveBot(){const name=document.getElementById('botName').value.trim(),prompt=document.getElementById('botPrompt').value.trim();if(!name||!prompt){alert('Add a name and instructions first.');return}const bots=getBots();bots.push({id:Date.now(),name,prompt});localStorage.setItem('vanta_bots',JSON.stringify(bots));document.getElementById('botName').value='';document.getElementById('botPrompt').value='';renderBots()}
+function renderBots(){const root=document.getElementById('botList'),bots=getBots();root.innerHTML='';if(!bots.length){root.innerHTML='<div class="empty">No bots yet. Create your first bot above.</div>';return}bots.forEach(b=>{const item=document.createElement('div');item.className='bot';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=b.name;const desc=document.createElement('div');desc.className='muted';desc.textContent=b.prompt;info.append(title,desc);const del=document.createElement('button');del.className='btn secondary small';del.textContent='Delete';del.onclick=()=>{localStorage.setItem('vanta_bots',JSON.stringify(getBots().filter(x=>x.id!==b.id)));renderBots()};item.append(info,del);root.append(item)})}
+let gameCleanup=null;
+function resetGame(){if(gameCleanup){gameCleanup();gameCleanup=null}document.getElementById('gameArea').innerHTML='<div class="muted">Select a game above to begin.</div>';document.getElementById('gameTitle').textContent='Game screen'}
+function startReaction(){resetGame();document.getElementById('gameTitle').textContent='Reaction test';const a=document.getElementById('gameArea');a.innerHTML='<div>Press start, wait for the panel to turn green, then click it.</div><button class="btn" id="reactBtn">Start</button><div id="reactResult" class="big-number"></div>';let timer=null,ready=false,start=0;const b=document.getElementById('reactBtn');b.onclick=()=>{if(!ready){b.textContent='Wait...';b.style.background='#7b263f';timer=setTimeout(()=>{ready=true;start=performance.now();b.textContent='CLICK NOW';b.style.background='#167c51'},1200+Math.random()*3000)}else{document.getElementById('reactResult').textContent=Math.round(performance.now()-start)+' ms';ready=false;b.textContent='Try again';b.style.background='';}};gameCleanup=()=>clearTimeout(timer)}
+function startGuess(){resetGame();document.getElementById('gameTitle').textContent='Number guess';const a=document.getElementById('gameArea');let n=1+Math.floor(Math.random()*50),tries=0;a.innerHTML='<div>I'm thinking of a number from 1 to 50.</div><div class="row" style="max-width:330px"><input class="field" id="guessInput" type="number" min="1" max="50" placeholder="Your guess"><button class="btn" id="guessBtn">Guess</button></div><div id="guessResult" class="big-number"></div>';document.getElementById('guessBtn').onclick=()=>{const v=Number(document.getElementById('guessInput').value),r=document.getElementById('guessResult');if(v<1||v>50)return r.textContent='Enter 1–50';tries++;r.textContent=v===n?'Correct! '+tries+' guesses':v<n?'Too low — try again':'Too high — try again'}}
+function startTic(){resetGame();document.getElementById('gameTitle').textContent='Tic-tac-toe';const a=document.getElementById('gameArea');let board=Array(9).fill(''),done=false;a.innerHTML='<div>You are X. The computer is O.</div><div class="game-board" id="ticBoard" style="grid-template-columns:repeat(3,70px)"></div><div id="ticStatus" class="muted">Your turn</div>';const root=document.getElementById('ticBoard');function winner(b){for(const [x,y,z] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(b[x]&&b[x]===b[y]&&b[y]===b[z])return b[x];return b.every(Boolean)?'draw':null}function draw(){root.innerHTML='';board.forEach((v,i)=>{const bt=document.createElement('button');bt.textContent=v;bt.onclick=()=>move(i);root.append(bt)})}function move(i){if(done||board[i])return;board[i]='X';let w=winner(board);if(!w){let choices=board.map((v,i)=>v?null:i).filter(v=>v!==null);if(choices.length)board[choices[Math.floor(Math.random()*choices.length)]]='O';w=winner(board)}draw();if(w){done=true;document.getElementById('ticStatus').textContent=w==='draw'?'It is a draw!':w==='X'?'You win!':'Computer wins!'}}draw()}
+function startMemory(){resetGame();document.getElementById('gameTitle').textContent='Memory match';const a=document.getElementById('gameArea'),icons=['🌙','⭐','🎮','👾','💎','🚀','🔥','🎧'],deck=[...icons,...icons].sort(()=>Math.random()-.5);let open=[],matched=0,lock=false;a.innerHTML='<div>Find all eight pairs.</div><div class="game-board memory" id="memBoard"></div><div id="memStatus" class="muted">Pairs found: 0 / 8</div>';const root=document.getElementById('memBoard');deck.forEach((v,i)=>{const b=document.createElement('button');b.textContent='?';b.onclick=()=>{if(lock||b.dataset.done||open.includes(i))return;b.textContent=v;open.push(i);if(open.length===2){lock=true;setTimeout(()=>{const [x,y]=open;if(deck[x]===deck[y]){root.children[x].dataset.done='1';root.children[y].dataset.done='1';matched++;document.getElementById('memStatus').textContent='Pairs found: '+matched+' / 8'}else{root.children[x].textContent='?';root.children[y].textContent='?'}open=[];lock=false;if(matched===8)document.getElementById('memStatus').textContent='You found every pair!'},650)}};root.append(b)})}
+renderBots();
+</script>
+</body>
+</html>
